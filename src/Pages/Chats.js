@@ -153,11 +153,14 @@ function Chats({ isLightTheme, selectedLanguage }) {
     const handlePointClick = (index) => {
         setSelectedPoint(index);
         const client = clients[index];
+        if (!client) {
+            return;
+        }
         setSelectedClient(client);
         fetchAnalyses(client.id);
     };
 
-    const handleAddClient = (newClient) => {
+    const handleAddClient = () => {
         fetchClients();
     };
 
@@ -259,14 +262,14 @@ function Chats({ isLightTheme, selectedLanguage }) {
                         <div>
                             <h2>Analysis Details</h2>
                             <p>Date: {new Date(selectedAnalysis.date).toLocaleString()}</p>
-                            <p>Anxiety Total: {selectedAnalysis.dep_total}</p>
-                            <p>Anxiety Classification: {getAnxietyClassification(selectedAnalysis.dep_total)}</p>
+                            <p>Anxiety Total: {selectedAnalysis.anx_total}</p>
+                            <p>Anxiety Classification: {getAnxietyClassification(selectedAnalysis.anx_total)}</p>
                             <h3>Anxiety Status:</h3>
-                            {renderTable(questionsGAD7[selectedLanguage], selectedAnalysis.dep_stat)}
-                            <p>Depression Total: {selectedAnalysis.anx_total}</p>
-                            <p>Depression Classification: {getDepressionClassification(selectedAnalysis.anx_total)}</p>
+                            {renderTable(questionsGAD7[selectedLanguage], selectedAnalysis.anx_stat)}
+                            <p>Depression Total: {selectedAnalysis.dep_total}</p>
+                            <p>Depression Classification: {getDepressionClassification(selectedAnalysis.dep_total)}</p>
                             <h3>Depression Status:</h3>
-                            {renderTable(questionsPHQ9[selectedLanguage], selectedAnalysis.anx_stat)}
+                            {renderTable(questionsPHQ9[selectedLanguage], selectedAnalysis.dep_stat)}
                         </div>
                     ) : (
                         <div>
@@ -338,14 +341,14 @@ function Chats({ isLightTheme, selectedLanguage }) {
                     <div>
                         <h2>Analysis Details</h2>
                         <p>Date: {new Date(selectedAnalysis.date).toLocaleString()}</p>
-                        <p>Anxiety Total: {selectedAnalysis.dep_total}</p>
-                        <p>Anxiety Classification: {getAnxietyClassification(selectedAnalysis.dep_total)}</p>
+                        <p>Anxiety Total: {selectedAnalysis.anx_total}</p>
+                        <p>Anxiety Classification: {getAnxietyClassification(selectedAnalysis.anx_total)}</p>
                         <h3>Anxiety Status:</h3>
-                        {renderTable(questionsGAD7[selectedLanguage], selectedAnalysis.dep_stat)}
-                        <p>Depression Total: {selectedAnalysis.anx_total}</p>
-                        <p>Depression Classification: {getDepressionClassification(selectedAnalysis.anx_total)}</p>
+                        {renderTable(questionsGAD7[selectedLanguage], selectedAnalysis.anx_stat)}
+                        <p>Depression Total: {selectedAnalysis.dep_total}</p>
+                        <p>Depression Classification: {getDepressionClassification(selectedAnalysis.dep_total)}</p>
                         <h3>Depression Status:</h3>
-                        {renderTable(questionsPHQ9[selectedLanguage], selectedAnalysis.anx_stat)}
+                        {renderTable(questionsPHQ9[selectedLanguage], selectedAnalysis.dep_stat)}
                     </div>
                 ) : (
                     <div>
