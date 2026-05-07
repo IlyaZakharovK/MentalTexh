@@ -1,9 +1,5 @@
-import logging
-import os
-
 import aiohttp
 from dotenv import load_dotenv
-from openai import OpenAI
 
 
 load_dotenv()

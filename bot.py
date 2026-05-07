@@ -42,7 +42,7 @@ async def send_welcome(message: types.Message):
     builder.add(InlineKeyboardButton(text="English", callback_data="lang_en-US"))
     builder.add(InlineKeyboardButton(text="Русский", callback_data="lang_ru-RU"))
 
-    await message.answer("Выберитее языки / Choose language:", reply_markup=builder.as_markup())
+    await message.answer("Выберите язык / Choose language:", reply_markup=builder.as_markup())
 
 
 @router.callback_query(lambda call: call.data.startswith("lang_"))
