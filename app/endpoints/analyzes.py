@@ -26,7 +26,7 @@ async def add_analyzes(
     if not Authorization:
         raise HTTPException(status_code=401, detail="Authorization header is missing")
 
-    file_extension = file.filename.split(".")[-1]
+    file_extension = file.filename.rsplit(".", 1)[-1].lower()
 
     if file_extension not in ["docx", "txt", "mp3", "wav"]:
         raise HTTPException(status_code=400, detail="Invalid file type. Only docx, txt, mp3, and wav files are allowed.")
@@ -36,13 +36,12 @@ async def add_analyzes(
     response_content = await result(file_content, file_extension, lang)
 
     text_content = response_content.text
-    print(text_content)
 
     if text_content.endswith('\n'):
         text_content = text_content[:-1]
 
     pattern = r'\d/\d/\d/\d/\d/\d/\d\|\d/\d/\d/\d/\d/\d/\d/\d/\d'
-    second_pattern = r'(\d/\d/\d/\d/\d/\d/\d\)|(\d/\d/\d/\d/\d/\d/\d/\d/\d)'
+    second_pattern = r'\(\d/\d/\d/\d/\d/\d/\d\)\|\(\d/\d/\d/\d/\d/\d/\d/\d/\d\)'
     match = re.search(pattern, text_content)
     second_match = re.search(second_pattern, text_content)
 
@@ -51,17 +50,17 @@ async def add_analyzes(
         dep, anx = extracted_response.split('|')
         dep_results = [int(res) for res in dep.split('/')]
         anx_results = [int(res) for res in anx.split('/')]
-        if all(dep_results) == 0 and all(anx_results) == 0:
+        if all(value == 0 for value in dep_results) and all(value == 0 for value in anx_results):
             raise HTTPException(status_code=404, detail="GPT-Error, try again upload file")
         total_dep = sum(dep_results)
         total_anx = sum(anx_results)
         await db_add_analyse(date, client_id, dep_results, total_dep, anx_results, total_anx)
     elif second_match:
-        extracted_response = match.group(0)
+        extracted_response = second_match.group(0)
         dep, anx = extracted_response.split('|')
         dep_results = [int(res) for res in dep[1:-1].split('/')]
         anx_results = [int(res) for res in anx[1:-1].split('/')]
-        if all(dep_results) == 0 and all(anx_results) == 0:
+        if all(value == 0 for value in dep_results) and all(value == 0 for value in anx_results):
             raise HTTPException(status_code=404, detail="GPT-Error, try again upload file")
         total_dep = sum(dep_results)
         total_anx = sum(anx_results)

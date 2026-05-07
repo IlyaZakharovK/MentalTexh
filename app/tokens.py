@@ -1,7 +1,6 @@
 import jwt
 from datetime import datetime, timedelta
-from fastapi import Depends, HTTPException
-from fastapi.security import OAuth2PasswordBearer
+from fastapi import HTTPException
 
 from settings import settings
 
@@ -12,8 +11,12 @@ def create_access_token(data: dict):
     copy_data.update({"exp": expire})
     return jwt.encode(copy_data, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 
-def decode_token(token: str = Depends(OAuth2PasswordBearer)):
+def decode_token(token: str | None):
+    if not token:
+        raise HTTPException(status_code=401, detail="Authorization header is missing")
     try:
+        if token.lower().startswith("bearer "):
+            token = token.split(" ", 1)[1]
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
         return payload
     except jwt.ExpiredSignatureError:
