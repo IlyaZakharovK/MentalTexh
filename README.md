@@ -1,51 +1,78 @@
-# Q-bot: Your Virtual Psychologist in Telegram
+# MentalTech / Q-bot
 
-## About the Project
+Q-bot is a mental health assistant ecosystem built around a Telegram bot, a backend API, and a web frontend.  
+The system helps collect interview responses, estimate anxiety and depression questionnaire scores, and present results in a convenient form for further analysis.
 
-Q-bot is an innovative Telegram bot developed by the MentalTech team. Our bot helps users go through a psychological interview and fill out depression and anxiety questionnaires. Based on the collected data, Q-bot automatically fills out the questionnaires on behalf of the user, providing valuable information for further analysis and support.
+## Repository Structure
 
-## Key Features
+The project is split by branches:
 
-- **Psychological Interview**: Q-bot asks a series of questions to assess the user's level of depression and anxiety.
-- **Automatic Form Filling**: Based on the user's responses, Q-bot fills out the questionnaires, saving time and effort.
-- **Confidentiality**: All user data is stored in an encrypted format, ensuring maximum confidentiality.
-- **User Support**: Q-bot provides recommendations and advice based on the interview results.
+- `main` - repository overview and shared metadata.
+- `telegram` - Telegram bot, voice/text interview flow, webhook integration.
+- `backend` - API and data processing for analyses, users, and client records.
+- `frontend` - web interface for authentication, clients, and analysis review.
+
+## What the Project Does
+
+- Conducts interview sessions in Telegram (text and voice).
+- Transcribes voice messages and sends interview context to AI processing.
+- Extracts GAD-7 and PHQ-9 style answers from generated output.
+- Calculates totals and classification levels for anxiety and depression.
+- Stores and serves results for further usage in UI and workflows.
+
+## Technology Stack
+
+- Python (FastAPI, aiogram, data processing utilities)
+- JavaScript/React (web frontend)
+- PostgreSQL (backend persistence)
+- Firebase (Telegram session data)
+- External AI model integration (Gemini/OpenAI-compatible workflows)
 
 ## Getting Started
-
-1. **Add Q-bot to Telegram**: Find our bot by the name @MentalTechAIBot and click "Start".
-2. **Complete the Interview**: Follow the bot's instructions and answer the questions.
-3. **Get Results**: Q-bot will automatically fill out the questionnaires and provide you with the results.
-
-## Technologies
-
-- **Python**: Main programming language.
-- **Telegram Bot API**: For interaction with Telegram.
-- **Gemini 2.0-flash-exp**: For analyzing responses and filling out questionnaires.
-
-## Installation and Running
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/MentalTech/Q-bot.git
+   cd Q-bot
    ```
-2. Install dependencies:
+2. Choose the target branch depending on what you want to run:
    ```bash
-   pip install -r requirements.txt
+   git checkout telegram
+   # or: backend / frontend
    ```
-3. Run the bot:
-   ```bash
-   python main.py
-   ```
+3. Install dependencies for the selected branch:
+   - Python branches (`telegram`, `backend`):
+     ```bash
+     pip install -r requirements.txt
+     ```
+   - Frontend branch (`frontend`):
+     ```bash
+     npm install
+     ```
+4. Run the service:
+   - Telegram bot/webhook app:
+     ```bash
+     python main.py
+     ```
+   - Backend API:
+     ```bash
+     python run.py
+     ```
+   - Frontend app:
+     ```bash
+     npm start
+     ```
+
+## Environment Variables
+
+Each branch uses its own set of environment variables (tokens, DB credentials, API keys, Firebase secrets, webhook URL).  
+Create a `.env` file in the branch root and provide required values before running the service.
 
 ## Contributing
 
-We welcome any contributions to the development of Q-bot. If you have ideas or suggestions, please create an issue or pull request.
+Contributions are welcome.  
+If you find a bug or have an improvement idea, open an issue or submit a pull request.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-Thank you for using Q-bot! We hope our bot helps you better understand your psychological state and get the support you need.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
